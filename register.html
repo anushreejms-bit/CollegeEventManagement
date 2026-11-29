@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration | CampusConnect</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header>
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                CampusConnect
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- PAGE BANNER -->
+
+    <section class="page-banner">
+
+        <h1>Student Registration</h1>
+
+        <p>
+            Register for your favourite college events
+            and be a part of the experience.
+        </p>
+
+    </section>
+
+
+    <!-- REGISTRATION FORM -->
+
+    <section class="registration-section">
+
+        <div class="registration-card">
+
+            <h2>Event Registration Form</h2>
+
+            <p class="form-description">
+                Fill in your details to register for an event.
+            </p>
+
+
+            <form id="registrationForm">
+
+                <div class="form-group">
+
+                    <label for="studentName">Student Name</label>
+
+                    <input
+                        type="text"
+                        id="studentName"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="studentEmail">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="studentEmail"
+                        placeholder="Enter your email address"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="studentPhone">Phone Number</label>
+
+                    <input
+                        type="tel"
+                        id="studentPhone"
+                        placeholder="Enter your phone number"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="selectedEvent">Select Event</label>
+
+                    <select id="selectedEvent" required>
+
+                        <option value="">Choose an event</option>
+
+                    </select>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    id="registerButton"
+                    class="btn primary-btn"
+                >
+                    Complete Registration
+                </button>
+
+            </form>
+
+
+            <div id="registrationMessage"
+                 class="registration-message"
+                 aria-live="polite">
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>CampusConnect</h3>
+
+        <p>
+            Plan Events. Manage Registrations.
+            Bring Campus Together.
+        </p>
+
+        <p class="copyright">
+            © 2026 CampusConnect. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="js/registration.js"></script>
+
+</body>
+
+</html>
