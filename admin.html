@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | CampusConnect</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header>
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                CampusConnect
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- DASHBOARD HEADING -->
+
+    <section class="page-banner">
+
+        <h1>Admin Dashboard</h1>
+
+        <p>
+            Manage college events and monitor
+            student registrations.
+        </p>
+
+    </section>
+
+
+    <!-- DASHBOARD CONTENT -->
+
+    <main class="dashboard">
+
+        <div class="dashboard-heading">
+
+            <div>
+                <h2>Dashboard Overview</h2>
+
+                <p>Here's what's happening on CampusConnect.</p>
+            </div>
+
+            <button
+                class="btn primary-btn"
+                onclick="refreshDashboard()"
+            >
+                Refresh Data
+            </button>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <section class="stats-container">
+
+            <div class="stat-card">
+
+                <h3>Total Events</h3>
+
+                <p id="totalEvents">0</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>Total Registrations</h3>
+
+                <p id="totalRegistrations">0</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>Upcoming Events</h3>
+
+                <p id="upcomingEvents">0</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- EVENT MANAGEMENT -->
+
+        <section class="dashboard-section">
+
+            <h2>Event Management</h2>
+
+            <p class="dashboard-description">
+                View all events currently available.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Event Name</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Venue</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="adminEventList">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <a href="events.html" class="btn primary-btn">
+                Manage Events
+            </a>
+
+        </section>
+
+
+        <!-- STUDENT REGISTRATIONS -->
+
+        <section class="dashboard-section">
+
+            <h2>Student Registrations</h2>
+
+            <p class="dashboard-description">
+                View students registered for college events.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Event</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="adminRegistrationList">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>CampusConnect</h3>
+
+        <p>
+            Plan Events. Manage Registrations.
+            Bring Campus Together.
+        </p>
+
+        <p class="copyright">
+            © 2026 CampusConnect. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="js/admin.js"></script>
+
+</body>
+
+</html>

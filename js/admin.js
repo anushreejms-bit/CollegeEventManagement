@@ -1,0 +1,219 @@
+
+// ======================================
+// CAMPUSCONNECT - ADMIN DASHBOARD
+// ======================================
+
+
+// Retrieve saved events and registrations
+
+let events = [];
+
+let registrations = [];
+
+
+// Load data from localStorage
+
+function loadDashboardData() {
+
+    events = JSON.parse(
+        localStorage.getItem("campusEvents") || "[]"
+    );
+
+    registrations = JSON.parse(
+        localStorage.getItem("campusRegistrations") || "[]"
+    );
+
+}
+
+
+// Calculate dashboard statistics
+
+function displayStatistics() {
+
+    const today = new Date();
+
+    today.setHours(0, 0, 0, 0);
+
+    const todayString =
+        today.getFullYear() + "-" +
+        String(today.getMonth() + 1).padStart(2, "0") + "-" +
+        String(today.getDate()).padStart(2, "0");
+
+
+    const upcoming = events.filter(function(event) {
+
+        return event.date >= todayString;
+
+    });
+
+
+    document.getElementById("totalEvents").textContent =
+        events.length;
+
+    document.getElementById("totalRegistrations").textContent =
+        registrations.length;
+
+    document.getElementById("upcomingEvents").textContent =
+        upcoming.length;
+
+}
+
+
+// Display all events
+
+function displayAdminEvents() {
+
+    const eventList =
+        document.getElementById("adminEventList");
+
+    eventList.innerHTML = "";
+
+
+    if (events.length === 0) {
+
+        const row = document.createElement("tr");
+
+        const cell = document.createElement("td");
+
+        cell.colSpan = 4;
+
+        cell.textContent = "No events available.";
+
+        row.appendChild(cell);
+
+        eventList.appendChild(row);
+
+        return;
+
+    }
+
+
+    events.forEach(function(event) {
+
+        const row = document.createElement("tr");
+
+
+        const name = document.createElement("td");
+
+        name.textContent = event.name;
+
+
+        const category = document.createElement("td");
+
+        category.textContent = event.category;
+
+
+        const date = document.createElement("td");
+
+        date.textContent = event.date;
+
+
+        const venue = document.createElement("td");
+
+        venue.textContent = event.venue;
+
+
+        row.appendChild(name);
+
+        row.appendChild(category);
+
+        row.appendChild(date);
+
+        row.appendChild(venue);
+
+
+        eventList.appendChild(row);
+
+    });
+
+}
+
+
+// Display student registrations
+
+function displayRegistrations() {
+
+    const registrationList =
+        document.getElementById("adminRegistrationList");
+
+    registrationList.innerHTML = "";
+
+
+    if (registrations.length === 0) {
+
+        const row = document.createElement("tr");
+
+        const cell = document.createElement("td");
+
+        cell.colSpan = 4;
+
+        cell.textContent = "No student registrations yet.";
+
+        row.appendChild(cell);
+
+        registrationList.appendChild(row);
+
+        return;
+
+    }
+
+
+    registrations.forEach(function(registration) {
+
+        const row = document.createElement("tr");
+
+
+        const name = document.createElement("td");
+
+        name.textContent = registration.studentName;
+
+
+        const email = document.createElement("td");
+
+        email.textContent = registration.email;
+
+
+        const phone = document.createElement("td");
+
+        phone.textContent = registration.phone;
+
+
+        const event = document.createElement("td");
+
+        event.textContent = registration.eventName;
+
+
+        row.appendChild(name);
+
+        row.appendChild(email);
+
+        row.appendChild(phone);
+
+        row.appendChild(event);
+
+
+        registrationList.appendChild(row);
+
+    });
+
+}
+
+
+// Refresh the entire dashboard
+
+function refreshDashboard() {
+
+    loadDashboardData();
+
+    displayStatistics();
+
+    displayAdminEvents();
+
+    displayRegistrations();
+
+}
+
+
+// Load dashboard when page opens
+
+refreshDashboard();
