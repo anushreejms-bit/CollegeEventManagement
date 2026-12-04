@@ -683,3 +683,23 @@ footer p {
     }
 
 }
+/* ADMIN REGISTRATION SEARCH */
+
+.admin-search-container {
+    max-width: 500px;
+    margin: 20px 0;
+}
+
+.admin-search-container input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.admin-search-container input:focus {
+    border-color: #3185d5;
+    box-shadow: 0 0 5px rgba(49, 133, 213, 0.2);
+}

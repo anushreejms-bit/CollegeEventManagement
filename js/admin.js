@@ -129,9 +129,9 @@ function displayAdminEvents() {
 }
 
 
-// Display student registrations
+// Display student registrations with search
 
-function displayRegistrations() {
+function displayRegistrations(searchValue = "") {
 
     const registrationList =
         document.getElementById("adminRegistrationList");
@@ -139,7 +139,20 @@ function displayRegistrations() {
     registrationList.innerHTML = "";
 
 
-    if (registrations.length === 0) {
+    const filteredRegistrations = registrations.filter(
+        function(registration) {
+
+            return (
+                (registration.studentName || "").toLowerCase().includes(searchValue) ||
+                (registration.email || "").toLowerCase().includes(searchValue) ||
+                (registration.eventName || "").toLowerCase().includes(searchValue)
+            );
+
+        }
+    );
+
+
+    if (filteredRegistrations.length === 0) {
 
         const row = document.createElement("tr");
 
@@ -147,7 +160,9 @@ function displayRegistrations() {
 
         cell.colSpan = 4;
 
-        cell.textContent = "No student registrations yet.";
+        cell.textContent = searchValue
+            ? "No matching registrations found."
+            : "No student registrations yet.";
 
         row.appendChild(cell);
 
@@ -158,7 +173,7 @@ function displayRegistrations() {
     }
 
 
-    registrations.forEach(function(registration) {
+    filteredRegistrations.forEach(function(registration) {
 
         const row = document.createElement("tr");
 
@@ -199,6 +214,21 @@ function displayRegistrations() {
 }
 
 
+// Connect search box to registration table
+
+const registrationSearch =
+    document.getElementById("registrationSearch");
+
+registrationSearch.addEventListener("input", function() {
+
+    const searchValue =
+        registrationSearch.value.toLowerCase().trim();
+
+    displayRegistrations(searchValue);
+
+});
+
+
 // Refresh the entire dashboard
 
 function refreshDashboard() {
@@ -209,7 +239,9 @@ function refreshDashboard() {
 
     displayAdminEvents();
 
-    displayRegistrations();
+    displayRegistrations(
+        registrationSearch.value.toLowerCase().trim()
+    );
 
 }
 
