@@ -103,10 +103,25 @@ registrationForm.addEventListener("submit", function(event) {
     const email =
         document.getElementById("studentEmail").value.trim();
 
+    const confirmEmail =
+        document.getElementById("confirmEmail").value.trim();
+
     const phone =
         document.getElementById("studentPhone").value.trim();
 
     const eventId = eventSelect.value;
+
+    // Check whether email addresses match
+
+    if (email.toLowerCase() !== confirmEmail.toLowerCase()) {
+
+    message.textContent = "Email addresses do not match!";
+
+    message.className = "registration-message error";
+
+    return;
+
+    }
 
 
     // Find selected event
