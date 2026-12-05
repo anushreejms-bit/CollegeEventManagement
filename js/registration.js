@@ -97,16 +97,28 @@ registrationForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
 
-    const name =
-        document.getElementById("studentName").value.trim();
-
     const email =
-        document.getElementById("studentEmail").value.trim();
+    document.getElementById("studentEmail").value.trim();
 
-    const phone =
-        document.getElementById("studentPhone").value.trim();
+const confirmEmail =
+    document.getElementById("confirmEmail").value.trim();
 
-    const eventId = eventSelect.value;
+const phone =
+    document.getElementById("studentPhone").value.trim();
+
+    
+
+    // Check whether email addresses match
+
+    if (email.toLowerCase() !== confirmEmail.toLowerCase()) {
+
+    message.textContent = "Email addresses do not match!";
+
+    message.className = "registration-message error";
+
+    return;
+
+    }
 
 
     // Find selected event
