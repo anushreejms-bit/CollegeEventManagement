@@ -221,3 +221,20 @@ function deleteEvent(id) {
 // Display events when page loads
 
 displayEvents();
+const eventSearch = document.getElementById("eventSearch");
+
+if (eventSearch) {
+    eventSearch.addEventListener("input", function () {
+        const searchValue = eventSearch.value.toLowerCase();
+
+        const filteredEvents = events.filter(function (event) {
+            return (
+                event.name.toLowerCase().includes(searchValue) ||
+                event.category.toLowerCase().includes(searchValue) ||
+                event.venue.toLowerCase().includes(searchValue)
+            );
+        });
+
+        displayEvents(filteredEvents);
+    });
+}
